@@ -1,26 +1,29 @@
 # ==========================================================
-# Arch Linux / XFCE - Bash Configuration
+# Fedora Linux - Bash Configuration
 # ==========================================================
 
 # ----------------------------------------------------------
 # System-wide configuration
 # ----------------------------------------------------------
 
-if [[ -f /etc/bash.bashrc ]]; then
-    source /etc/bash.bashrc
+if [[ -f /etc/bashrc ]]; then
+    source /etc/bashrc
 fi
 
 # ----------------------------------------------------------
 # User PATH
 # ----------------------------------------------------------
 
-for dir in "$HOME/.local/bin" "$HOME/bin"; do
+for dir in "$HOME/.local/bin" "$HOME/bin" "$HOME/Tools/flutter/bin" "$HOME/.opencode/bin"; do
     if [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]]; then
         PATH="$dir:$PATH"
     fi
 done
 
 export PATH
+
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
 
 # ----------------------------------------------------------
 # Bash behaviour
@@ -53,9 +56,9 @@ fi
 # Git branch detection & Prompt
 # ----------------------------------------------------------
 
-# Source Arch's official git-prompt script
-if [[ -r /usr/share/git/completion/git-prompt.sh ]]; then
-    source /usr/share/git/completion/git-prompt.sh
+# Source Fedora's git-prompt script
+if [[ -r /usr/share/git-core/contrib/completion/git-prompt.sh ]]; then
+    source /usr/share/git-core/contrib/completion/git-prompt.sh
     GIT_PS1_SHOWDIRTYSTATE=1       # Adds * for unstaged, + for staged changes
     GIT_PS1_SHOWUNTRACKEDFILES=1   # Adds % for untracked files
 fi
@@ -111,11 +114,11 @@ alias reload='source ~/.bashrc'
 alias cls='clear'
 
 # ----------------------------------------------------------
-# Arch Linux utilities
+# Fedora utilities
 # ----------------------------------------------------------
 
-alias update='sudo pacman -Syu'
-alias cleanup='sudo pacman -Sc'
+alias update='sudo dnf upgrade --refresh'
+alias cleanup='sudo dnf clean all'
 
 # ----------------------------------------------------------
 # User-specific aliases and functions
